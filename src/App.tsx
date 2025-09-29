@@ -7,8 +7,8 @@ import Header from './components/header';
 function App() {
   return (
     <div className="App">
-      <Header/>
-      <WeatherCard/>
+      <Header />
+      <WeatherCard />
     </div>
   );
 }

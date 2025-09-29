@@ -1,10 +1,10 @@
 const Header = () => {
   return (
-      <header className="App-header">
-        <p>
-          Weather app
-        </p>
-      </header>
+    <header className="App-header">
+      <p>
+        Weather app
+      </p>
+    </header>
   );
 };
 

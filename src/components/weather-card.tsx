@@ -3,17 +3,17 @@ import { getWeather } from './weather-api';
 import CardItem from './card-item';
 
 interface WeatherData {
-  temperature: string;
-  temperatureF: string;
-  city: string;
-  condition: string;
+    temperature: string;
+    temperatureF: string;
+    city: string;
+    condition: string;
 }
 
 const WeatherCard: React.FC = () => {
     const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
     const [city, setCity] = useState('')
     const [showLoader, setShowLoader] = useState(false);
-    const [error, setError] = useState<string | null>(null); 
+    const [error, setError] = useState<string | null>(null);
 
     console.log(weatherData)
 
@@ -25,11 +25,11 @@ const WeatherCard: React.FC = () => {
             const weatherInfo = await getWeather(city);
             setWeatherData(weatherInfo!);
         } catch (error) {
-                if (error instanceof Error) {
-                    setError(error.message);
-                }
+            if (error instanceof Error) {
+                setError(error.message);
             }
-        finally {setShowLoader(false)}
+        }
+        finally { setShowLoader(false) }
     }
 
     const handleReset = () => {
@@ -39,20 +39,20 @@ const WeatherCard: React.FC = () => {
 
     return (
         <div className="weather-card">
-        <input value={city} onChange={(e) => setCity(e.target.value)} style={{ marginRight: '20px' }} type="text" placeholder='Enter the city'/>    
-        <button style={{ marginBottom: '20px', marginRight: '20px' }} onClick={handleClick}>Get Weather</button>
-        <button onClick={handleReset}>Reset</button>
-        {showLoader && <div className="loader"></div>}
-        {error && <div style={{ color: 'red' }}>{error}</div>}
-        {weatherData && !showLoader && (
-            <>  <div>Location</div>
-                <CardItem>{weatherData.city}</CardItem>
-                <div>Temperature</div>
-                <CardItem>{weatherData.temperature}°C / {weatherData.temperatureF}°F</CardItem>
-                <div>Condition</div>
-                <CardItem>{weatherData.condition}</CardItem>
-            </>
-        )}
+            <input value={city} onChange={(e) => setCity(e.target.value)} style={{ marginRight: '20px' }} type="text" placeholder='Enter the city' />
+            <button style={{ marginBottom: '20px', marginRight: '20px' }} onClick={handleClick}>Get Weather</button>
+            <button onClick={handleReset}>Reset</button>
+            {showLoader && <div className="loader"></div>}
+            {error && <div style={{ color: 'red' }}>{error}</div>}
+            {weatherData && !showLoader && (
+                <>  <div>Location</div>
+                    <CardItem>{weatherData.city}</CardItem>
+                    <div>Temperature</div>
+                    <CardItem>{weatherData.temperature}°C / {weatherData.temperatureF}°F</CardItem>
+                    <div>Condition</div>
+                    <CardItem>{weatherData.condition}</CardItem>
+                </>
+            )}
         </div>
     );
 };
