@@ -4,7 +4,8 @@ async function getWeather(cityName: string) {
 
     try {
         const weather = await fetch(BASE_URL);
-        statusCode = weather.ok
+        statusCode = weather.ok;
+
         if (statusCode) {
             const data = await weather.json();
             console.log(statusCode);

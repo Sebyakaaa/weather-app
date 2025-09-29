@@ -11,15 +11,15 @@ interface WeatherData {
 
 const WeatherCard: React.FC = () => {
     const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
-    const [city, setCity] = useState('')
+    const [city, setCity] = useState('');
     const [showLoader, setShowLoader] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
     console.log(weatherData)
 
     const handleClick = async () => {
-        setShowLoader(true)
-        setWeatherData(null)
+        setShowLoader(true);
+        setWeatherData(null);
         setError(null);
         try {
             const weatherInfo = await getWeather(city);
@@ -33,8 +33,9 @@ const WeatherCard: React.FC = () => {
     }
 
     const handleReset = () => {
-        setWeatherData(null)
-        setCity('')
+        setWeatherData(null);
+        setCity('');
+        setError(null);
     }
 
     return (
